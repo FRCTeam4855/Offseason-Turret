@@ -5,6 +5,7 @@ import frc.robot.RobotContainer;
 import frc.robot.subsystems.TurretSubsystem;
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 
 public class FindZeroCommand extends Command {
@@ -20,26 +21,32 @@ public class FindZeroCommand extends Command {
   @Override
   public void initialize() {
     System.out.println("Finding Zero");
-    m_turretSubsystem.set(.3);
+    m_turretSubsystem.spin(0.05);
   }
 
   @Override
   public void execute() {
     // Keep moving until the limit switch is triggered
     magnet = Robot.magnet;
+    System.out.println("Magnet: " + magnet);
   }
 
   @Override
   public boolean isFinished() {
-    return !magnet;
+    if (magnet == false) {
+      System.out.println("FOUND");
+      m_turretSubsystem.spin(0);
+      m_turretSubsystem.resetEncoder();
+      return true;
+    }
+    return false;
   }
 
   @Override
   public void end(boolean interrupted) {
-    m_turretSubsystem.set(0);
-    if (!interrupted) {
-      System.out.println("FOUND");
-      m_turretSubsystem.resetEncoder();
+
+    if(!interrupted) {
+      m_turretSubsystem.spin(0);
     }
   }
 

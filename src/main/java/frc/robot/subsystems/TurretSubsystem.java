@@ -91,7 +91,7 @@ public class TurretSubsystem extends SubsystemBase {
       .withTelemetry("TurretSubsystem", TelemetryVerbosity.HIGH);
 
   // YAMS drives a turret as a Pivot.
-  private final Pivot turret = new Pivot(turretConfig, motor);
+  public final Pivot turret = new Pivot(turretConfig, motor);
 
   /** Go to an angle and hold it. This command does not end on its own. */
   public Command run(Angle angle) {
@@ -117,6 +117,10 @@ public class TurretSubsystem extends SubsystemBase {
 
   public void resetEncoder() {
     motor.setEncoderPosition(Degrees.of(0));
+  }
+
+  public void spin(double dutyCycle) {
+    motor.setDutyCycle(dutyCycle);
   }
 
   public double getAngle() {
