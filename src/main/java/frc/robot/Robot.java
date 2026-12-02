@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 
 
 public class Robot extends TimedRobot {
@@ -37,8 +38,7 @@ public class Robot extends TimedRobot {
 
     magnet = magnetSensor.get();
 
-    SmartDashboard.putNumber("Turret Angle", Units.rotationsToDegrees(m_robotContainer.m_turretSubsystem.getPosition()));
-    SmartDashboard.putBoolean("Magnet Sensor", magnet);
+    SmartDashboard.putNumber("Turret Angle", m_robotContainer.m_turretSubsystem.getAngle());
 
     if (magnet == false) {
       m_robotContainer.m_turretSubsystem.resetEncoder();
