@@ -25,7 +25,6 @@ import yams.gearing.MechanismGearing;
 import yams.mechanisms.config.FlyWheelConfig;
 import yams.mechanisms.velocity.FlyWheel;
 
-
 public class FeederSubsystem extends SubsystemBase {
 
   // What the motor controller should do: its control mode, gains and gearing.
@@ -49,7 +48,8 @@ public class FeederSubsystem extends SubsystemBase {
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
   private final SparkMax spark = new SparkMax(2, MotorType.kBrushless);
 
-  // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
+  // The SmartMotorController applies the config to the SPARK MAX, which drives
+  // one NEO.
   private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
 
   private final FlyWheelConfig feederConfig = new FlyWheelConfig()
@@ -65,7 +65,10 @@ public class FeederSubsystem extends SubsystemBase {
     return feeder.run(speed);
   }
 
-  /** Drive the flywheel with a duty cycle from -1 to 1. The closed loop is not used. */
+  /**
+   * Drive the flywheel with a duty cycle from -1 to 1. The closed loop is not
+   * used.
+   */
   public Command set(double dutycycle) {
     return feeder.set(dutycycle);
   }
@@ -77,7 +80,8 @@ public class FeederSubsystem extends SubsystemBase {
 
   @Override
   public void periodic() {
-    // Publishes the flywheel's telemetry, and applies anything changed through live tuning.
+    // Publishes the flywheel's telemetry, and applies anything changed through live
+    // tuning.
     feeder.updateTelemetry();
   }
 

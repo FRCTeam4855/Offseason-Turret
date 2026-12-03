@@ -2,19 +2,13 @@ package frc.robot.subsystems;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import static edu.wpi.first.units.Units.Inches;
-import static edu.wpi.first.units.Units.Kilograms;
-import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.RPM;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.RadiansPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Kilograms;
+import static edu.wpi.first.units.Units.Meters;
 
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.wpilibj.motorcontrol.MotorController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -25,7 +19,6 @@ import yams.motorcontrollers.SmartMotorControllerConfig.MotorMode;
 import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
 import yams.motorcontrollers.SmartMotorController;
 import yams.motorcontrollers.local.SparkWrapper;
-import yams.gearing.GearBox;
 import yams.gearing.MechanismGearing;
 import yams.mechanisms.config.PivotConfig;
 import yams.mechanisms.positional.Pivot;
@@ -55,11 +48,11 @@ public class TurretSubsystem extends SubsystemBase {
       // Feedback constants (PID), in volts per rotation of error, on the real robot
       // and in simulation.
       .withClosedLoopController(0.4, 0.0, 0.0)
-      .withSimClosedLoopController(0.0, 0.0, 0.0)
+      .withSimClosedLoopController(0.4, 0.0, 0.0)
       // The fastest the closed loop is allowed to move and accelerate the turret.
       // .withTrapezoidalProfile(
-      //     RadiansPerSecond.of(93.8),
-      //     RadiansPerSecondPerSecond.of(50.0))
+      // RadiansPerSecond.of(93.8),
+      // RadiansPerSecondPerSecond.of(50.0))
       // Feedforward constants, in volts per rotation per second, on the real robot
       // and in simulation.
       .withFeedforward(new SimpleMotorFeedforward(0.0, 0.0, 0.0))
@@ -86,7 +79,7 @@ public class TurretSubsystem extends SubsystemBase {
 
   private final PivotConfig turretConfig = new PivotConfig()
       // The hard stops, used by the simulation.
-      // .withHardLimits(Degrees.of(-360.0), Degrees.of(360.0))
+      // .withHardLimits(Degrees.of(-500), Degrees.of(500))
       // Telemetry name and how much to publish.
       .withTelemetry("TurretSubsystem", TelemetryVerbosity.HIGH);
 
@@ -129,8 +122,7 @@ public class TurretSubsystem extends SubsystemBase {
 
   @Override
   public void periodic() {
-    // Publishes the turret's telemetry, and applies anything changed through live
-    // tuning.
+    // Publishes the turret's telemetry, and applies anything changed through live tuning.
     turret.updateTelemetry();
   }
 
