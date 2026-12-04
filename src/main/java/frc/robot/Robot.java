@@ -22,12 +22,21 @@ public class Robot extends TimedRobot {
 
   public static boolean magnet;
 
+  public static double customSpeed = 2500;
+
+  public static double customAngle = 0;
+
   public Robot() {
     m_robotContainer = new RobotContainer();
   }
 
   @Override
   public void robotInit() {
+
+    SmartDashboard.putNumber("Custom Flywheel Speed", customSpeed);
+
+    SmartDashboard.putNumber("Custom Turret Angle", customAngle);
+
   }
 
   @Override
@@ -37,10 +46,12 @@ public class Robot extends TimedRobot {
     magnet = magnetSensor.get();
 
     SmartDashboard.putNumber("Turret Angle", m_robotContainer.m_turretSubsystem.getAngle());
+    SmartDashboard.putNumber("Flywheel Speed", m_robotContainer.m_shooterSubsystem.getSpeed());
 
     if (magnet == false) {
       m_robotContainer.m_turretSubsystem.resetEncoder();
     }
+
   }
 
   @Override
@@ -76,7 +87,7 @@ public class Robot extends TimedRobot {
   public void teleopInit() {
 
     // Reset the turret to zero position at the start of teleop and make sure the feeder and launcher are stopped
-    new FindZeroCommand(m_robotContainer.m_turretSubsystem);
+    // new FindZeroCommand(m_robotContainer.m_turretSubsystem);
     new RunCommand(() -> m_robotContainer.m_feederSubsystem.set(0), m_robotContainer.m_feederSubsystem);
     new RunCommand(() -> m_robotContainer.m_shooterSubsystem.set(0), m_robotContainer.m_shooterSubsystem);
 

@@ -79,6 +79,10 @@ public class ShooterSubsystem extends SubsystemBase {
     return shooter.isNear(speed, RPM.of(50));
   }
 
+  public double getSpeed() {
+    return shooter.getSpeed().in(RPM);
+  }
+
   @Override
   public void periodic() {
     // Publishes the flywheel's telemetry, and applies anything changed through live
