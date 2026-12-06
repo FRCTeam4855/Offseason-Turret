@@ -22,9 +22,14 @@ public class Robot extends TimedRobot {
 
   public static boolean magnet;
 
-  public static double customSpeed = 2500;
+  private static double ogSpeed = 2500;
 
-  public static double customAngle = 0;
+  private static double ogAngle = 0;
+
+  public static double customSpeed;
+  public static double customAngle;
+
+
 
   public Robot() {
     m_robotContainer = new RobotContainer();
@@ -33,24 +38,28 @@ public class Robot extends TimedRobot {
   @Override
   public void robotInit() {
 
-    SmartDashboard.putNumber("Custom Flywheel Speed", customSpeed);
+    SmartDashboard.putNumber("Custom Flywheel Speed", ogSpeed);
 
-    SmartDashboard.putNumber("Custom Turret Angle", customAngle);
+    SmartDashboard.putNumber("Custom Turret Angle", ogAngle);
 
   }
 
   @Override
   public void robotPeriodic() {
-    CommandScheduler.getInstance().run();
 
     magnet = magnetSensor.get();
 
     SmartDashboard.putNumber("Turret Angle", m_robotContainer.m_turretSubsystem.getAngle());
     SmartDashboard.putNumber("Flywheel Speed", m_robotContainer.m_shooterSubsystem.getSpeed());
 
+    customSpeed = SmartDashboard.getNumber("Custom Flywheel Speed", ogSpeed);
+    customAngle = SmartDashboard.getNumber("Custom Turret Angle", ogAngle);
+
     if (magnet == false) {
       m_robotContainer.m_turretSubsystem.resetEncoder();
     }
+
+    CommandScheduler.getInstance().run();
 
   }
 
@@ -88,8 +97,8 @@ public class Robot extends TimedRobot {
 
     // Reset the turret to zero position at the start of teleop and make sure the feeder and launcher are stopped
     // new FindZeroCommand(m_robotContainer.m_turretSubsystem);
-    new RunCommand(() -> m_robotContainer.m_feederSubsystem.set(0), m_robotContainer.m_feederSubsystem);
-    new RunCommand(() -> m_robotContainer.m_shooterSubsystem.set(0), m_robotContainer.m_shooterSubsystem);
+    new RunCommand(() -> m_robotContainer.m_feederSubsystem.set(0), m_robotContainer.m_feederSubsystem).schedule();
+    new RunCommand(() -> m_robotContainer.m_shooterSubsystem.set(0), m_robotContainer.m_shooterSubsystem).schedule();
 
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
